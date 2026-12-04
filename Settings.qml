@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "ConfigStore.js" as ConfigStore
 
@@ -41,11 +42,11 @@ Item {
 
   readonly property bool editing: root.editId !== ""
 
-  readonly property color foreground: Color.menu.text
+  readonly property color foreground: Commons.Color.menu.text
   readonly property string family: Style.font.family
-  readonly property color background: Color.menu.background
+  readonly property color background: Commons.Color.menu.background
   readonly property var borderSpec: Border.surfaceSpec(
-    "menu", "border", Color.menu.border, Math.max(1, Style.space(2)))
+    "menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
 
   function open(payloadJson) {
     root.opened = true
@@ -192,7 +193,7 @@ Item {
 
     Rectangle {
       anchors.fill: parent
-      color: Color.menu.scrim
+      color: Commons.Color.menu.scrim
     }
 
     MouseArea {
@@ -267,7 +268,7 @@ Item {
             ]
             value: root.typeDraft
             foreground: root.foreground
-            accent: Color.accent
+            accent: Commons.Color.accent
             fontFamily: root.family
             onChanged: function(v) { root.typeDraft = v }
           }
@@ -301,7 +302,7 @@ Item {
                     + "system that wasn't started through this plugin as a "
                     + "tracked tunnel. Turn off to only ever show tunnels you "
                     + "created here."
-                  color: Color.muted
+                  color: Commons.Color.muted
                   font.family: root.family
                   font.pixelSize: Style.font.caption
                 }
@@ -312,7 +313,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 checked: root.service ? root.service.autoAdopt : true
                 foreground: root.foreground
-                accent: Color.accent
+                accent: Commons.Color.accent
                 onToggled: {
                   if (!root.service) return
                   root.service.setAutoAdopt(!root.service.autoAdopt, function(ok, message) {
@@ -345,7 +346,7 @@ Item {
                     + "autossh, also stop autossh itself so it stays stopped. "
                     + "Turn off to only stop the ssh session — autossh will "
                     + "restart it, a temporary bounce rather than a real stop."
-                  color: Color.muted
+                  color: Commons.Color.muted
                   font.family: root.family
                   font.pixelSize: Style.font.caption
                 }
@@ -356,7 +357,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 checked: root.service ? root.service.killAutosshFully : true
                 foreground: root.foreground
-                accent: Color.accent
+                accent: Commons.Color.accent
                 onToggled: {
                   if (!root.service) return
                   root.service.setKillAutosshFully(!root.service.killAutosshFully, function(ok, message) {
@@ -372,7 +373,7 @@ Item {
               width: parent.width
               text: root.formError
               wrapMode: Text.WordWrap
-              color: Color.urgent
+              color: Commons.Color.urgent
               font.family: root.family
               font.pixelSize: Style.font.bodySmall
             }
@@ -397,7 +398,7 @@ Item {
                 Text {
                   textFormat: Text.PlainText
                   text: "Name"
-                  color: Color.muted
+                  color: Commons.Color.muted
                   font.family: root.family
                   font.pixelSize: Style.font.bodySmall
                 }
@@ -411,7 +412,7 @@ Item {
                   textFormat: Text.PlainText
                   visible: !!root.fieldErrors.name
                   text: root.fieldErrors.name || ""
-                  color: Color.urgent
+                  color: Commons.Color.urgent
                   font.family: root.family
                   font.pixelSize: Style.font.caption
                 }
@@ -424,7 +425,7 @@ Item {
                 Text {
                   textFormat: Text.PlainText
                   text: "Host"
-                  color: Color.muted
+                  color: Commons.Color.muted
                   font.family: root.family
                   font.pixelSize: Style.font.bodySmall
                 }
@@ -476,7 +477,7 @@ Item {
                         height: suggestionText.implicitHeight + Style.spacing.sm * 2
                         radius: Style.cornerRadius
                         color: suggestionMouse.containsMouse
-                          ? Style.hoverFillFor(root.foreground, Color.accent) : "transparent"
+                          ? Style.hoverFillFor(root.foreground, Commons.Color.accent) : "transparent"
 
                         Text {
                           id: suggestionText
@@ -511,7 +512,7 @@ Item {
                   width: fieldsColumn.width
                   text: "Pick a Host from ~/.ssh/config, or type any user@host."
                   wrapMode: Text.WordWrap
-                  color: Color.muted
+                  color: Commons.Color.muted
                   font.family: root.family
                   font.pixelSize: Style.font.caption
                 }
@@ -519,7 +520,7 @@ Item {
                   textFormat: Text.PlainText
                   visible: !!root.fieldErrors.sshHost
                   text: root.fieldErrors.sshHost || ""
-                  color: Color.urgent
+                  color: Commons.Color.urgent
                   font.family: root.family
                   font.pixelSize: Style.font.caption
                 }
@@ -532,7 +533,7 @@ Item {
                 Text {
                   textFormat: Text.PlainText
                   text: root.typeDraft === "remote" ? "Remote port" : "Local port"
-                  color: Color.muted
+                  color: Commons.Color.muted
                   font.family: root.family
                   font.pixelSize: Style.font.bodySmall
                 }
@@ -547,7 +548,7 @@ Item {
                   textFormat: Text.PlainText
                   visible: !!root.fieldErrors.localPort
                   text: root.fieldErrors.localPort || ""
-                  color: Color.urgent
+                  color: Commons.Color.urgent
                   font.family: root.family
                   font.pixelSize: Style.font.caption
                 }
@@ -561,7 +562,7 @@ Item {
                 Text {
                   textFormat: Text.PlainText
                   text: root.typeDraft === "remote" ? "Forward to host" : "Remote host"
-                  color: Color.muted
+                  color: Commons.Color.muted
                   font.family: root.family
                   font.pixelSize: Style.font.bodySmall
                 }
@@ -575,7 +576,7 @@ Item {
                   textFormat: Text.PlainText
                   visible: !!root.fieldErrors.remoteHost
                   text: root.fieldErrors.remoteHost || ""
-                  color: Color.urgent
+                  color: Commons.Color.urgent
                   font.family: root.family
                   font.pixelSize: Style.font.caption
                 }
@@ -589,7 +590,7 @@ Item {
                 Text {
                   textFormat: Text.PlainText
                   text: root.typeDraft === "remote" ? "Forward to port" : "Remote port"
-                  color: Color.muted
+                  color: Commons.Color.muted
                   font.family: root.family
                   font.pixelSize: Style.font.bodySmall
                 }
@@ -604,7 +605,7 @@ Item {
                   textFormat: Text.PlainText
                   visible: !!root.fieldErrors.remotePort
                   text: root.fieldErrors.remotePort || ""
-                  color: Color.urgent
+                  color: Commons.Color.urgent
                   font.family: root.family
                   font.pixelSize: Style.font.caption
                 }
@@ -621,7 +622,7 @@ Item {
                   Text {
                     textFormat: Text.PlainText
                     text: "Favourite"
-                    color: Color.muted
+                    color: Commons.Color.muted
                     font.family: root.family
                     font.pixelSize: Style.font.bodySmall
                   }
@@ -631,7 +632,7 @@ Item {
                     wrapMode: Text.WordWrap
                     text: "Keep this tunnel marked as a favourite. Turning this "
                       + "off also turns off auto-restart on reboot."
-                    color: Color.muted
+                    color: Commons.Color.muted
                     font.family: root.family
                     font.pixelSize: Style.font.caption
                   }
@@ -642,7 +643,7 @@ Item {
                   anchors.verticalCenter: parent.verticalCenter
                   checked: root.favouriteDraft
                   foreground: root.foreground
-                  accent: Color.accent
+                  accent: Commons.Color.accent
                   onToggled: {
                     root.favouriteDraft = !root.favouriteDraft
                     if (!root.favouriteDraft) root.autoStartDraft = false
@@ -661,7 +662,7 @@ Item {
                   Text {
                     textFormat: Text.PlainText
                     text: "Auto-restart on reboot"
-                    color: Color.muted
+                    color: Commons.Color.muted
                     font.family: root.family
                     font.pixelSize: Style.font.bodySmall
                   }
@@ -671,7 +672,7 @@ Item {
                     wrapMode: Text.WordWrap
                     text: "Start this tunnel automatically the next time the "
                       + "shell starts up (after a reboot or a shell restart)."
-                    color: Color.muted
+                    color: Commons.Color.muted
                     font.family: root.family
                     font.pixelSize: Style.font.caption
                   }
@@ -682,7 +683,7 @@ Item {
                   anchors.verticalCenter: parent.verticalCenter
                   checked: root.autoStartDraft
                   foreground: root.foreground
-                  accent: Color.accent
+                  accent: Commons.Color.accent
                   onToggled: {
                     root.autoStartDraft = !root.autoStartDraft
                     if (root.autoStartDraft) root.favouriteDraft = true
@@ -696,7 +697,7 @@ Item {
                 width: fieldsColumn.width
                 text: root.formError
                 wrapMode: Text.WordWrap
-                color: Color.urgent
+                color: Commons.Color.urgent
                 font.family: root.family
                 font.pixelSize: Style.font.bodySmall
               }
@@ -730,7 +731,7 @@ Item {
               visible: root.mode === "tunnel" && root.editing
               bordered: true
               text: "Delete"
-              foreground: Color.urgent
+              foreground: Commons.Color.urgent
               fontFamily: root.family
               onClicked: if (!root.saving) root.deleteConfirmOpen = true
             }

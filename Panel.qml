@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Bar button plus popup panel. The service owns tunnel state and process
 // dispatch; this file only renders it and forwards clicks.
@@ -16,7 +17,7 @@ Panel {
     ? bar.shell.serviceFor("fabuseless.ssh-tunnel-manager") : null
   readonly property bool serviceReady: svc !== null
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property color dim: Qt.darker(foreground, 1.4)
 
@@ -28,7 +29,7 @@ Panel {
   readonly property string icon: ""
 
   readonly property color barIconColor: {
-    var base = bar ? bar.barForeground : Color.foreground
+    var base = bar ? bar.barForeground : Commons.Color.foreground
     return serviceReady && svc.activeCount > 0 ? base : Qt.darker(base, 1.55)
   }
 
@@ -181,7 +182,7 @@ Panel {
           textFormat: Text.PlainText
           text: textArea.subtitleFor(textArea.modelData)
             + (textArea.modelData.forwardWarning ? "  (" + textArea.modelData.forwardWarning + ")" : "")
-          color: textArea.modelData.forwardWarning ? Color.urgent : root.dim
+          color: textArea.modelData.forwardWarning ? Commons.Color.urgent : root.dim
           font.family: root.fontFamily
           font.pixelSize: Style.font.caption
           elide: textArea.hovered ? Text.ElideNone : Text.ElideRight
@@ -357,7 +358,7 @@ Panel {
           width: parent.width
           text: root.serviceReady ? root.svc.lastError : ""
           wrapMode: Text.WordWrap
-          color: Color.urgent
+          color: Commons.Color.urgent
           font.family: root.fontFamily
           font.pixelSize: Style.font.bodySmall
         }
@@ -457,7 +458,7 @@ Panel {
                   anchors.verticalCenter: parent.verticalCenter
                   iconText: ""   // fa-star
                   tooltipText: favouriteOn ? "Unfavourite" : "Favourite"
-                  foreground: favouriteOn ? Color.accent : Qt.darker(root.foreground, 1.4)
+                  foreground: favouriteOn ? Commons.Color.accent : Qt.darker(root.foreground, 1.4)
                   fontFamily: root.fontFamily
                   fontSize: Style.font.icon + 4
                   onClicked: {
@@ -474,7 +475,7 @@ Panel {
                   iconText: ""   // fa-trash
                   tooltipText: "Delete"
                   foreground: Qt.darker(root.foreground, 1.4)
-                  hoverColor: Color.urgent
+                  hoverColor: Commons.Color.urgent
                   fontFamily: root.fontFamily
                   fontSize: Style.font.icon + 4
                   onClicked: {
@@ -490,7 +491,7 @@ Panel {
                   iconText: "\uf021"   // fa-refresh
                   tooltipText: autoStartOn
                     ? "Auto-restart on reboot: on" : "Auto-restart on reboot: off"
-                  foreground: autoStartOn ? Color.accent : Qt.darker(root.foreground, 1.4)
+                  foreground: autoStartOn ? Commons.Color.accent : Qt.darker(root.foreground, 1.4)
                   fontFamily: root.fontFamily
                   fontSize: Style.font.icon + 4
                   onClicked: {
@@ -516,7 +517,7 @@ Panel {
                   opacity: busy ? 0.5 : 1.0
                   Behavior on opacity { NumberAnimation { duration: 120 } }
                   foreground: root.foreground
-                  accent: Color.accent
+                  accent: Commons.Color.accent
                   onToggled: if (root.serviceReady) root.svc.toggleTunnel(modelData.id)
 
                   PanelToolTip {
@@ -568,7 +569,7 @@ Panel {
                     iconText: ""   // fa-trash
                     tooltipText: "Kill"
                     foreground: Qt.darker(root.foreground, 1.4)
-                    hoverColor: Color.urgent
+                    hoverColor: Commons.Color.urgent
                     fontFamily: root.fontFamily
                     fontSize: Style.font.icon + 4
                     onClicked: {
@@ -595,7 +596,7 @@ Panel {
           return "Delete “" + name + "”? If it's currently enabled, it will be disabled before deletion."
         }
         confirmText: "Delete"
-        background: Color.popups.background
+        background: Commons.Color.popups.background
         foreground: root.foreground
         fontFamily: root.fontFamily
         cornerRadius: Style.cornerRadius
